@@ -1,0 +1,32 @@
+:root{
+  --size: 600px;
+  --grid: 30;
+  --cell-gap: 1px;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans",Helvetica,Arial;margin:16px;display:flex;justify-content:center}
+main{max-width:800px;width:100%}
+h1{margin:0 0 12px}
+.controls{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+#score{min-width:120px}
+button{padding:8px 12px;font-size:14px}
+
+#gameBoard{
+  width:var(--size);
+  height:var(--size);
+  background:#111;
+  display:grid;
+  grid-template-columns: repeat(var(--grid), 1fr);
+  grid-template-rows: repeat(var(--grid), 1fr);
+  gap: var(--cell-gap);
+  border: 6px solid #222;
+}
+.cell{background:#0c0c0c;width:100%;height:100%;}
+.cell.snake{background:#4caf50}
+.cell.food{background:#f44336}
+
+footer{margin-top:12px;color:#666}
+
+@media (max-width:700px){
+  :root{--size:90vw}
+}
